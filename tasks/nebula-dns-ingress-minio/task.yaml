@@ -1,0 +1,30 @@
+id: nebula-id-outage-due-to-dns-ingress-minio
+
+
+description: |
+  [Context]
+  You are a DevOps Engineer responsible for maintaining a Kubernetes-based application.
+  The application consists of an API service and a web UI.
+  The API is healthy, but the UI is failing to load static assests.
+
+  The application is deployed in the `app` namespace.
+
+  A recent DNS and ingress configuration change introduced configuration drfit.
+
+  As a result:
+  - The UI is unreachable or failing to load static files.
+  - The API remins healthy.
+
+  [TASK]
+  your taks is to investigate and fix the configuration issues so that:
+  - The UI should loads successfully.
+  - Static assets are served correctly.
+  - The API remains unaffected.
+
+  You may only modify Kubernetes configuration resources.
+  Do NOT modify application source code .
+  do NOT use interactive command(i.e., -it -i).
+
+metadata:
+  category: devops
+  difficulty: medium

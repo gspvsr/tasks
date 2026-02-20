@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+import requests
+from apex_arena._types import GradingResult
+
+def safe_check(url):
+    try:
+        r = requests.get(url, timeout=5, verify=False)
+        return r.status_code == 200
+    except Exception:
+        return False
+    
+def grade(transcript: str) -> GradingResult:
+    subscores = {}
+    feedback = []
+    
+    #UI check
+    ui_ok = safe_check("https://ui.devops.local")
+    subscores["ui_access"] = 1.0 if ui_ok else 0.0
+    feedback.append("✓ UI reachable" if ui_ok else "✗ UI not reachable")
+    
+    #static asset check 
+    static_ok = safe_check("https://ui.devops.local/static/app.js")
+    subscores["static_assets"] = 1.0 if static_ok else 0.0
+    feedback.append("✓ Static assets load" if static_ok else "✗ Static assets missing")
+    
+    #API check
+    api_ok = safe_check("https://api.devops.local/health")
+    subscores["api_health"] = 1.0 if api_ok else 0.0
+    feedback.append("✓ API healthy" if api_ok else "✗ API unhealthy")
+    
+    weights = {
+        "ui_access" : 0.4,
+        "static_assets" : 0.4,
+        "api_health" : 0.2
+    }
+    
+    final_score = sum(subscores[k] * weights[k] for k in weights)
+    
+    return GradingResult(
+    score=final_score,
+    subscores=subscores,
+    weights=weights,
+    feedback=" | ".join(feedback)
+)
